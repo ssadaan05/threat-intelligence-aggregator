@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Generated output (preserve .gitkeep files)
+output/reports/*
+!output/reports/.gitkeep
+
+output/blocklists/*
+!output/blocklists/.gitkeep
+
+output/normalized_iocs/*
+!output/normalized_iocs/.gitkeep
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
