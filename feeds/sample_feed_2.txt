@@ -1,0 +1,7 @@
+# Synthetic Threat Intelligence Feed 2
+# One indicator per line
+
+198.51.100.20
+portal.example.test
+analyst@sample.example.test
+d41d8cd98f00b204e9800998ecf8427e

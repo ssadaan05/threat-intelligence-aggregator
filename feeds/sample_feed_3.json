@@ -1,0 +1,30 @@
+{
+  "feed_name": "Sample-Feed-3",
+  "feed_type": "synthetic",
+  "indicators": [
+    {
+      "indicator": "192.0.2.10",
+      "type": "ip",
+      "category": "test",
+      "confidence": 80
+    },
+    {
+      "indicator": "203.0.113.5",
+      "type": "ip",
+      "category": "test",
+      "confidence": 60
+    },
+    {
+      "indicator": "updates.example.test",
+      "type": "domain",
+      "category": "test",
+      "confidence": 50
+    },
+    {
+      "indicator": "d41d8cd98f00b204e9800998ecf8427e",
+      "type": "hash",
+      "category": "test",
+      "confidence": 70
+    }
+  ]
+}

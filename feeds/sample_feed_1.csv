@@ -1,0 +1,5 @@
+indicator,type,source,category,confidence,collected_at
+192.0.2.10,ip,Sample-Feed-1,test,50,2026-12-03T10:00:00Z
+portal.example.test,domain,Sample-Feed-1,test,60,2026-12-03T10:00:00Z
+https://download.example.test/file,url,Sample-Feed-1,test,70,2026-12-03T10:00:00Z
+d41d8cd98f00b204e9800998ecf8427e,hash,Sample-Feed-1,test,40,2026-12-03T10:00:00Z
