@@ -67,6 +67,39 @@ threat-intelligence-aggregator/
 ├── requirements.txt
 └── README.md
 ```
+## Project Screenshots
+
+The following screenshots demonstrate the development, execution,
+testing, and reporting stages of the project.
+
+### 1. Project Setup
+- [Project Structure](screenshots/01_Project_Structure.png)
+- [Environment Setup](screenshots/02_Environment_Setup.png)
+
+### 2. Threat Intelligence Feeds
+- [CSV Sample Feed](screenshots/03_CSV_Sample_Feed.png)
+- [TXT Sample Feed](screenshots/04_TXT_Sample_Feed.png)
+- [JSON Sample Feed](screenshots/05_JSON_Sample_Feed.png)
+- [Combined Feed Collection](screenshots/06_Combined_Feed_Collection.png)
+- [Feed Format Validation](screenshots/07_Feed_Format_Validation.png)
+
+### 3. IOC Processing
+- [IOC Parser Integration](screenshots/08_IOC_Parser_Integration.png)
+- [Invalid IOC Validation](screenshots/09_Invalid_IOC_Validation.png)
+- [IOC Normalization](screenshots/10_IOC_Normalization.png)
+- [IOC Deduplication and Correlation](screenshots/11_IOC_Deduplication_Correlation.png)
+
+### 4. Risk Analysis
+- [Risk Scoring Tests](screenshots/12_Risk_Scoring_Tests.png)
+- [Confidence Aggregation Tests](screenshots/13_Confidence_Aggregation_Tests.png)
+- [Integrated Threat Intelligence Pipeline](screenshots/14_Integrated_Threat_Intelligence_Pipeline.png)
+
+### 5. Application and Reporting
+- [Main Application Menu](screenshots/15_Main_Application_Menu.png)
+- [PDF Report Generation](screenshots/16_PDF_Report_Generation.png)
+- [PDF Report Unit Tests](screenshots/17_PDF_Report_Unit_Tests.png)
+- [Full Regression Test – 48 Passed](screenshots/18_Full_Regression_Test_48_Passed.png)
+
 
 ## How to Run
 
