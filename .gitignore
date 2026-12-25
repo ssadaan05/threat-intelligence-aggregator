@@ -19,9 +19,10 @@ htmlcov/
 # Environment variables
 .env
 
-# Generated output (preserve .gitkeep files)
+# Generated output
 output/reports/*
 !output/reports/.gitkeep
+!output/reports/threat_intelligence_report.pdf
 
 output/blocklists/*
 !output/blocklists/.gitkeep
