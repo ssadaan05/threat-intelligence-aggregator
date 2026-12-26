@@ -16,6 +16,7 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 - **Confidence Aggregation:** Retains the highest valid reported confidence among duplicate records.
 - **Risk Scoring:** Calculates illustrative risk scores using confidence, source count, and category.
 - **PDF Reporting:** Generates structured PDF reports containing executive summaries, risk distribution, IOC details, and methodology disclaimers.
+- **IOC Export:** Exports processed IOC records into CSV and JSON formats, preserving source information and risk assessment details.
 - **Automated Testing:** Uses Pytest to validate project functionality.
 
 ## Technologies
@@ -39,6 +40,7 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 6. Aggregate reported confidence.
 7. Calculate illustrative risk scores.
 8. Generate PDF threat intelligence reports.
+9. Export normalized IOC records into CSV and JSON formats.
 
 ## Project Structure
 
@@ -55,6 +57,7 @@ threat-intelligence-aggregator/
 │   ├── ioc_parser.py
 │   ├── ioc_normalizer.py
 │   ├── risk_scorer.py
+│   ├── ioc_exporter.py
 │   ├── report_generator.py
 │   └── pipeline.py
 ├── output/
@@ -62,21 +65,29 @@ threat-intelligence-aggregator/
 │   ├── normalized_iocs/
 │   └── reports/
 ├── tests/
+│   ├── test_feed_collector.py
+│   ├── test_ioc_exporter.py
+│   ├── test_ioc_normalizer.py
+│   ├── test_ioc_parser.py
+│   ├── test_report_generator.py
+│   └── test_risk_scorer.py
 ├── screenshots/
 ├── main.py
 ├── requirements.txt
 └── README.md
 ```
+
 ## Project Screenshots
 
-The following screenshots demonstrate the development, execution,
-testing, and reporting stages of the project.
+The following screenshots demonstrate the development, execution, testing, and reporting stages of the project.
 
 ### 1. Project Setup
+
 - [Project Structure](screenshots/01_Project_Structure.png)
 - [Environment Setup](screenshots/02_Environment_Setup.png)
 
 ### 2. Threat Intelligence Feeds
+
 - [CSV Sample Feed](screenshots/03_CSV_Sample_Feed.png)
 - [TXT Sample Feed](screenshots/04_TXT_Sample_Feed.png)
 - [JSON Sample Feed](screenshots/05_JSON_Sample_Feed.png)
@@ -84,22 +95,24 @@ testing, and reporting stages of the project.
 - [Feed Format Validation](screenshots/07_Feed_Format_Validation.png)
 
 ### 3. IOC Processing
+
 - [IOC Parser Integration](screenshots/08_IOC_Parser_Integration.png)
 - [Invalid IOC Validation](screenshots/09_Invalid_IOC_Validation.png)
 - [IOC Normalization](screenshots/10_IOC_Normalization.png)
 - [IOC Deduplication and Correlation](screenshots/11_IOC_Deduplication_Correlation.png)
 
 ### 4. Risk Analysis
+
 - [Risk Scoring Tests](screenshots/12_Risk_Scoring_Tests.png)
 - [Confidence Aggregation Tests](screenshots/13_Confidence_Aggregation_Tests.png)
 - [Integrated Threat Intelligence Pipeline](screenshots/14_Integrated_Threat_Intelligence_Pipeline.png)
 
 ### 5. Application and Reporting
+
 - [Main Application Menu](screenshots/15_Main_Application_Menu.png)
 - [PDF Report Generation](screenshots/16_PDF_Report_Generation.png)
 - [PDF Report Unit Tests](screenshots/17_PDF_Report_Unit_Tests.png)
-- [Full Regression Test – 48 Passed](screenshots/18_Full_Regression_Test_48_Passed.png)
-
+- [Full Regression Test – 52 Passed](screenshots/18_Full_Regression_Test_52_Passed.png)
 
 ## How to Run
 
@@ -133,7 +146,16 @@ python main.py
 
 1. Run Threat Intelligence Pipeline
 2. Generate PDF Report
-3. Exit
+3. Export Normalized IOCs (CSV + JSON)
+4. Exit
+
+### Generated Output
+
+- PDF report: `output/reports/threat_intelligence_report.pdf`
+- CSV export: `output/normalized_iocs/normalized_iocs.csv`
+- JSON export: `output/normalized_iocs/normalized_iocs.json`
+
+These output files are generated when the corresponding application options are executed.
 
 ## Testing
 
@@ -143,7 +165,7 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-**Latest verified test result:** 48 tests passed.
+**Latest verified test result: 52 tests passed.**
 
 ## Current Project Status
 
@@ -155,7 +177,9 @@ python -m pytest -v
 - Confidence aggregation: Completed
 - Risk scoring: Completed
 - PDF report generation: Completed
-- Unit and regression testing: 48 tests passed
+- Normalized IOC CSV and JSON export: Completed
+- Unit and regression testing: 52 tests passed
+- Blocklist generation: Planned
 
 ## Important Notes
 
@@ -163,7 +187,8 @@ python -m pytest -v
 - Risk scoring is a project-defined prioritization model, not an industry-standard measurement.
 - Multiple feed appearances do not independently prove maliciousness.
 - Confidence values represent reported source confidence, not confirmed truth.
-- Blocklist outputs require analyst review before deployment.
+- Generated IOC exports are intended for analysis and integration.
+- Any future blocklist outputs must be reviewed by an analyst before deployment.
 
 ## Disclaimer
 
