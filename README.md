@@ -113,6 +113,8 @@ The following screenshots demonstrate the development, execution, testing, and r
 - [PDF Report Generation](screenshots/16_PDF_Report_Generation.png)
 - [PDF Report Unit Tests](screenshots/17_PDF_Report_Unit_Tests.png)
 - [Full Regression Test – 52 Passed](screenshots/18_Full_Regression_Test_52_Passed.png)
+- [IOC Export Menu](screenshots/19_IOC_Export_Menu.png)
+- [Normalized IOC Export Files](screenshots/20_Normalized_IOC_Export_Files.png)
 
 ## How to Run
 
