@@ -20,6 +20,9 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 - **Live URLhaus Integration:** Collects up to 1,000 records from the recent URLhaus feed using the abuse.ch API.
 - **URLhaus Data Export:** Exports collected URLhaus indicators into CSV and JSON formats.
 - **Collection Metadata:** Generates a JSON metadata file containing collection timestamp, total records, unique indicators, and URL status statistics.
+- **Blocklist Generation:** Generates separate IP address, domain, and URL blocklist text files.
+- **Duplicate Removal:** Removes duplicate indicators from generated blocklists.
+- **Blocklist Validation:** Validates IP addresses before including them in blocklist output.
 - **Secure API Key Handling:** Loads the URLhaus Auth-Key from a local `.env` file.
 - **Automated Testing:** Uses Pytest to validate project functionality.
 
@@ -60,50 +63,81 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 
 The live URLhaus feed is processed separately from the synthetic sample feeds.
 
+### Blocklist Generation
+
+1. Run the sample IOC processing pipeline.
+2. Identify IP addresses, domains, and URLs.
+3. Validate IP address syntax before inclusion.
+4. Remove duplicate indicators and sort the entries.
+5. Generate separate text files for each indicator type.
+
+Generated files are saved in `output/blocklists/`.
+
 ## Project Structure
 
 ```text
 threat-intelligence-aggregator/
+│
 ├── config/
+│   └── .gitkeep
+│
 ├── docs/
+│   └── .gitkeep
+│
 ├── feeds/
+│   ├── README.md
 │   ├── sample_feed_1.csv
 │   ├── sample_feed_2.txt
-│   ├── sample_feed_3.json
-│   └── README.md
+│   └── sample_feed_3.json
+│
 ├── modules/
 │   ├── __init__.py
 │   ├── feed_collector.py
 │   ├── ioc_parser.py
 │   ├── ioc_normalizer.py
+│   ├── pipeline.py
 │   ├── risk_scorer.py
+│   ├── report_generator.py
 │   ├── ioc_exporter.py
 │   ├── urlhaus_collector.py
 │   ├── urlhaus_exporter.py
 │   ├── urlhaus_metadata.py
-│   ├── report_generator.py
-│   └── pipeline.py
+│   └── blocklist_generator.py
+│
 ├── output/
 │   ├── blocklists/
+│   │   └── .gitkeep
+│   │
 │   ├── normalized_iocs/
+│   │   └── .gitkeep
+│   │
 │   ├── reports/
+│   │   └── threat_intelligence_report.pdf
+│   │
 │   └── urlhaus/
+│       └── Generated locally (Git ignored)
+│
+├── screenshots/
+│   └── Project screenshots 01–27 (uploaded to GitHub)
+│
 ├── tests/
+│   ├── __init__.py
 │   ├── test_feed_collector.py
-│   ├── test_ioc_exporter.py
-│   ├── test_ioc_normalizer.py
 │   ├── test_ioc_parser.py
-│   ├── test_report_generator.py
+│   ├── test_ioc_normalizer.py
 │   ├── test_risk_scorer.py
+│   ├── test_report_generator.py
+│   ├── test_ioc_exporter.py
 │   ├── test_urlhaus_collector.py
 │   ├── test_urlhaus_exporter.py
-│   └── test_urlhaus_metadata.py
-├── screenshots/
-├── .env
+│   ├── test_urlhaus_metadata.py
+│   └── test_blocklist_generator.py
+│
+├── .env                  # Local only; not committed
 ├── .gitignore
 ├── main.py
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 **Note:** `.env` and generated URLhaus output files are local-only and must not be committed to GitHub.
@@ -155,6 +189,10 @@ The following screenshots demonstrate the development, execution, testing, and r
 - [URLhaus Automated Tests](screenshots/24_URLhaus_Automated_Tests.png)
 - [Full Regression Test – 62 Passed](screenshots/25_Full_Regression_Test_62_Passed.png)
 - [Updated Application Menu](screenshots/26_Updated_Application_Menu.png)
+
+### 7. Blocklist Generation
+
+- [Full Regression Test - 68 Passed](screenshots/27_Full_Regression_Test_68_Passed.png)
 
 ## How to Run
 
@@ -212,7 +250,8 @@ python main.py
 2. Generate PDF Report
 3. Export Normalized IOCs (CSV + JSON)
 4. Fetch Live URLhaus Feed
-5. Exit
+5. Generate IOC Blocklists
+6. Exit
 
 ## Generated Output
 
@@ -240,6 +279,16 @@ The URLhaus metadata file contains:
 
 Generated URLhaus data is kept locally and excluded from Git commits.
 
+### IOC Blocklists
+
+The application generates three separate blocklist files:
+
+- **IP addresses:** `output/blocklists/ip_blocklist.txt`
+- **Domains:** `output/blocklists/domain_blocklist.txt`
+- **URLs:** `output/blocklists/url_blocklist.txt`
+
+These files currently contain indicators from synthetic sample feeds. They are for demonstration and testing only, not ready for production deployment.
+
 ## Testing
 
 Run the complete test suite:
@@ -248,26 +297,26 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-**Latest verified test result: 62 tests passed.**
-
-All 62 tests passed with no failures in the latest regression run.
+- **Total automated tests:** 68
+- **Latest regression test result:** 68 passed, 0 failed.
+- **Blocklist generator tests:** 6 passed.
 
 ## Current Project Status
 
-- Environment and project setup: Completed
-- Sample feed collection: Completed
-- IOC parsing: Completed
-- IOC normalization and deduplication: Completed
-- Cross-feed correlation: Completed
-- Confidence aggregation: Completed
-- Risk scoring: Completed
-- PDF report generation: Completed
-- Normalized IOC CSV and JSON export: Completed
-- Live URLhaus feed collection: Completed
-- URLhaus CSV and JSON export: Completed
-- URLhaus collection metadata: Completed
-- Unit and regression testing: 62 tests passed
-- Blocklist generation: Planned
+| Component | Status |
+|---|---|
+| Multi-format feed collection | Completed |
+| IOC parsing and detection | Completed |
+| IOC normalization | Completed |
+| IOC deduplication | Completed |
+| Cross-feed correlation | Completed |
+| Risk scoring | Completed |
+| PDF report generation | Completed |
+| Normalized IOC CSV and JSON export | Completed |
+| Live URLhaus feed integration | Completed |
+| URLhaus collection metadata | Completed |
+| IOC blocklist generation | Completed |
+| Automated testing | 68 tests passed |
 
 ## Important Notes
 
@@ -279,6 +328,10 @@ All 62 tests passed with no failures in the latest regression run.
 - The live URLhaus feed is kept separate from the synthetic sample pipeline.
 - Collected threat URLs are untrusted indicators. Do not visit or execute them.
 - Any future blocklist outputs must be reviewed by an analyst before deployment.
+- Generated blocklists currently use synthetic sample indicators and are intended for demonstration and testing only.
+- IP addresses are validated before being included in blocklists.
+- Generated blocklists must be reviewed by a security analyst before any deployment.
+- URLhaus indicators are untrusted threat-intelligence data. The project collects and stores them but does not visit or execute the listed URLs.
 
 ## Disclaimer
 
