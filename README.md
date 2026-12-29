@@ -147,6 +147,15 @@ The following screenshots demonstrate the development, execution, testing, and r
 - [IOC Export Menu](screenshots/19_IOC_Export_Menu.png)
 - [Normalized IOC Export Files](screenshots/20_Normalized_IOC_Export_Files.png)
 
+### 6. Live URLhaus Integration
+
+- [URLhaus Live Feed Collection](screenshots/21_URLhaus_Live_Feed_Collection.png)
+- [URLhaus Collection Metadata](screenshots/22_URLhaus_Collection_Metadata.png)
+- [URLhaus Export Files](screenshots/23_URLhaus_Export_Files.png)
+- [URLhaus Automated Tests](screenshots/24_URLhaus_Automated_Tests.png)
+- [Full Regression Test – 62 Passed](screenshots/25_Full_Regression_Test_62_Passed.png)
+- [Updated Application Menu](screenshots/26_Updated_Application_Menu.png)
+
 ## How to Run
 
 ### 1. Clone the Repository
