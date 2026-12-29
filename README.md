@@ -193,6 +193,8 @@ The following screenshots demonstrate the development, execution, testing, and r
 ### 7. Blocklist Generation
 
 - [Full Regression Test - 68 Passed](screenshots/27_Full_Regression_Test_68_Passed.png)
+- [IOC Blocklist Generation](screenshots/28_IOC_Blocklist_Generation.png)
+- [Generated Blocklist Files](screenshots/29_Generated_Blocklist_Files.png)
 
 ## How to Run
 
