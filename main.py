@@ -1,6 +1,12 @@
 from modules.pipeline import run_pipeline
 from modules.report_generator import generate_pdf_report
 from modules.ioc_exporter import export_iocs_csv, export_iocs_json
+from modules.urlhaus_collector import fetch_urlhaus_feed
+from modules.urlhaus_exporter import (
+    export_urlhaus_csv,
+    export_urlhaus_json,
+)
+from modules.urlhaus_metadata import generate_urlhaus_metadata
 
 
 def main():
@@ -16,9 +22,10 @@ def main():
         print("1. Run Threat Intelligence Pipeline")
         print("2. Generate PDF Report")
         print("3. Export Normalized IOCs (CSV + JSON)")
-        print("4. Exit")
+        print("4. Fetch Live URLhaus Feed")
+        print("5. Exit")
 
-        choice = input("\nEnter your choice (1-4): ").strip()
+        choice = input("Enter your choice (1-5): ").strip()
 
         if choice == "1":
             try:
@@ -54,11 +61,58 @@ def main():
                 print(f"\nError: {error}")
 
         elif choice == "4":
-            print("\nExiting Threat Intelligence Aggregator.")
+            print("\n=== LIVE URLHAUS THREAT INTELLIGENCE ===")
+
+            try:
+                print("\n[1] Fetching URLhaus feed...")
+
+                records = fetch_urlhaus_feed(max_records=1000)
+                if records:
+                    csv_path = "output/urlhaus/urlhaus_iocs.csv"
+                    json_path = "output/urlhaus/urlhaus_iocs.json"
+
+                    export_urlhaus_csv(records, csv_path)
+                    export_urlhaus_json(records, json_path)
+
+                    metadata_path = "output/urlhaus/collection_metadata.json"
+
+                    metadata = generate_urlhaus_metadata(
+                        records,
+                        metadata_path
+                    )
+
+                    print(f"Metadata file saved: {metadata_path}")
+                    print("Unique indicators:", metadata["unique_indicators"])
+                    print("Online URLs:", metadata["url_status"]["online"])
+                    print("Offline URLs:", metadata["url_status"]["offline"])
+
+                    print("\n[2] Exporting URLhaus records...")
+                    print(f"CSV file saved: {csv_path}")
+                    print(f"JSON file saved: {json_path}")
+
+                    print(f"Total URLhaus records downloaded: {len(records)}")
+
+                if records:
+                    print("\n[3] Sample IOC records:")
+
+                    for record in records[:5]:
+                        print("-" * 60)
+                        print("IOC:", record["indicator"])
+                        print("Category:", record["category"])
+                        print("Status:", record["url_status"])
+                        print("URLhaus ID:", record["urlhaus_id"])
+
+                print("\nURLhaus feed collection completed.")
+
+            except Exception as error:
+                print(f"\nURLhaus collection failed: {error}")
+
+        elif choice == "5":
+            print("Exiting Threat Intelligence Aggregator. Goodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1, 2, 3, or 4.")
+            print("\nInvalid choice. Please enter 1, 2, 3, 4, or 5.")
 
 
 if __name__ == "__main__":

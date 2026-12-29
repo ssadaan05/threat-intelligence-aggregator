@@ -30,6 +30,9 @@ output/blocklists/*
 output/normalized_iocs/*
 !output/normalized_iocs/.gitkeep
 
+output/urlhaus/*
+!output/urlhaus/.gitkeep
+
 # Logs
 *.log
 

@@ -16,23 +16,31 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 - **Confidence Aggregation:** Retains the highest valid reported confidence among duplicate records.
 - **Risk Scoring:** Calculates illustrative risk scores using confidence, source count, and category.
 - **PDF Reporting:** Generates structured PDF reports containing executive summaries, risk distribution, IOC details, and methodology disclaimers.
-- **IOC Export:** Exports processed IOC records into CSV and JSON formats, preserving source information and risk assessment details.
+- **IOC Export:** Exports processed IOC records into CSV and JSON formats.
+- **Live URLhaus Integration:** Collects up to 1,000 records from the recent URLhaus feed using the abuse.ch API.
+- **URLhaus Data Export:** Exports collected URLhaus indicators into CSV and JSON formats.
+- **Collection Metadata:** Generates a JSON metadata file containing collection timestamp, total records, unique indicators, and URL status statistics.
+- **Secure API Key Handling:** Loads the URLhaus Auth-Key from a local `.env` file.
 - **Automated Testing:** Uses Pytest to validate project functionality.
 
 ## Technologies
 
 - Python 3
 - Requests
+- Python-dotenv
 - CSV and JSON
 - Regular Expressions
 - IP Address Validation
 - ReportLab
 - Pytest
 - Kali Linux
+- URLhaus API (abuse.ch)
 
 ## Project Workflow
 
-1. Collect threat intelligence feeds.
+### Sample Feed Processing
+
+1. Collect sample threat intelligence feeds.
 2. Parse and identify IOC types.
 3. Normalize indicator values.
 4. Remove duplicate indicators.
@@ -42,40 +50,63 @@ The project follows a defensive Blue Team approach and demonstrates how threat i
 8. Generate PDF threat intelligence reports.
 9. Export normalized IOC records into CSV and JSON formats.
 
+### Live URLhaus Processing
+
+1. Load the URLhaus Auth-Key from the local environment file.
+2. Fetch up to 1,000 records from the recent URLhaus feed.
+3. Extract URL indicators and associated metadata.
+4. Export collected records into CSV and JSON formats.
+5. Generate collection metadata with UTC timestamp and URL status statistics.
+
+The live URLhaus feed is processed separately from the synthetic sample feeds.
+
 ## Project Structure
 
 ```text
 threat-intelligence-aggregator/
 ├── config/
+├── docs/
 ├── feeds/
 │   ├── sample_feed_1.csv
 │   ├── sample_feed_2.txt
 │   ├── sample_feed_3.json
 │   └── README.md
 ├── modules/
+│   ├── __init__.py
 │   ├── feed_collector.py
 │   ├── ioc_parser.py
 │   ├── ioc_normalizer.py
 │   ├── risk_scorer.py
 │   ├── ioc_exporter.py
+│   ├── urlhaus_collector.py
+│   ├── urlhaus_exporter.py
+│   ├── urlhaus_metadata.py
 │   ├── report_generator.py
 │   └── pipeline.py
 ├── output/
 │   ├── blocklists/
 │   ├── normalized_iocs/
-│   └── reports/
+│   ├── reports/
+│   └── urlhaus/
 ├── tests/
 │   ├── test_feed_collector.py
 │   ├── test_ioc_exporter.py
 │   ├── test_ioc_normalizer.py
 │   ├── test_ioc_parser.py
 │   ├── test_report_generator.py
-│   └── test_risk_scorer.py
+│   ├── test_risk_scorer.py
+│   ├── test_urlhaus_collector.py
+│   ├── test_urlhaus_exporter.py
+│   └── test_urlhaus_metadata.py
 ├── screenshots/
+├── .env
+├── .gitignore
 ├── main.py
 ├── requirements.txt
 └── README.md
 ```
+
+**Note:** `.env` and generated URLhaus output files are local-only and must not be committed to GitHub.
 
 ## Project Screenshots
 
@@ -118,46 +149,87 @@ The following screenshots demonstrate the development, execution, testing, and r
 
 ## How to Run
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ssadaan05/threat-intelligence-aggregator.git
 cd threat-intelligence-aggregator
 ```
 
-Create and activate a virtual environment:
+### 2. Create and Activate a Virtual Environment
 
 ```bash
 python -m venv venv
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application:
+### 4. Configure URLhaus Authentication
+
+Create a local `.env` file in the project root:
+
+```bash
+nano .env
+```
+
+Add your own URLhaus Auth-Key:
+
+```text
+URLHAUS_AUTH_KEY=YOUR_AUTH_KEY
+```
+
+Save the file and restrict its permissions:
+
+```bash
+chmod 600 .env
+```
+
+Never upload `.env` or share your Auth-Key publicly.
+
+### 5. Run the Application
 
 ```bash
 python main.py
 ```
 
-### Application Menu
+## Application Menu
 
 1. Run Threat Intelligence Pipeline
 2. Generate PDF Report
 3. Export Normalized IOCs (CSV + JSON)
-4. Exit
+4. Fetch Live URLhaus Feed
+5. Exit
 
-### Generated Output
+## Generated Output
+
+### Sample Pipeline
 
 - PDF report: `output/reports/threat_intelligence_report.pdf`
 - CSV export: `output/normalized_iocs/normalized_iocs.csv`
 - JSON export: `output/normalized_iocs/normalized_iocs.json`
 
-These output files are generated when the corresponding application options are executed.
+### Live URLhaus Feed
+
+- CSV export: `output/urlhaus/urlhaus_iocs.csv`
+- JSON export: `output/urlhaus/urlhaus_iocs.json`
+- Collection metadata: `output/urlhaus/collection_metadata.json`
+
+The URLhaus metadata file contains:
+
+- Feed name and source
+- Collection timestamp in UTC
+- Total records
+- Unique indicators
+- Online URL count
+- Offline URL count
+- Other URL status count
+
+Generated URLhaus data is kept locally and excluded from Git commits.
 
 ## Testing
 
@@ -167,12 +239,14 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-**Latest verified test result: 52 tests passed.**
+**Latest verified test result: 62 tests passed.**
+
+All 62 tests passed with no failures in the latest regression run.
 
 ## Current Project Status
 
 - Environment and project setup: Completed
-- Feed collection: Completed
+- Sample feed collection: Completed
 - IOC parsing: Completed
 - IOC normalization and deduplication: Completed
 - Cross-feed correlation: Completed
@@ -180,16 +254,21 @@ python -m pytest -v
 - Risk scoring: Completed
 - PDF report generation: Completed
 - Normalized IOC CSV and JSON export: Completed
-- Unit and regression testing: 52 tests passed
+- Live URLhaus feed collection: Completed
+- URLhaus CSV and JSON export: Completed
+- URLhaus collection metadata: Completed
+- Unit and regression testing: 62 tests passed
 - Blocklist generation: Planned
 
 ## Important Notes
 
 - Sample feeds contain synthetic test indicators, not confirmed malicious threats.
+- URLhaus provides real threat intelligence data; its indicators should still be independently validated.
+- Confidence values represent reported source confidence, not confirmed truth.
 - Risk scoring is a project-defined prioritization model, not an industry-standard measurement.
 - Multiple feed appearances do not independently prove maliciousness.
-- Confidence values represent reported source confidence, not confirmed truth.
-- Generated IOC exports are intended for analysis and integration.
+- The live URLhaus feed is kept separate from the synthetic sample pipeline.
+- Collected threat URLs are untrusted indicators. Do not visit or execute them.
 - Any future blocklist outputs must be reviewed by an analyst before deployment.
 
 ## Disclaimer
