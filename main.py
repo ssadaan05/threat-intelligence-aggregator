@@ -7,6 +7,7 @@ from modules.urlhaus_exporter import (
     export_urlhaus_json,
 )
 from modules.urlhaus_metadata import generate_urlhaus_metadata
+from modules.blocklist_generator import generate_blocklists
 
 
 def main():
@@ -23,9 +24,10 @@ def main():
         print("2. Generate PDF Report")
         print("3. Export Normalized IOCs (CSV + JSON)")
         print("4. Fetch Live URLhaus Feed")
-        print("5. Exit")
+        print("5. Generate IOC Blocklists")
+        print("6. Exit")
 
-        choice = input("Enter your choice (1-5): ").strip()
+        choice = input("Enter your choice (1-6): ").strip()
 
         if choice == "1":
             try:
@@ -108,11 +110,32 @@ def main():
                 print(f"\nURLhaus collection failed: {error}")
 
         elif choice == "5":
+            try:
+                print("\n=== IOC BLOCKLIST GENERATION ===")
+
+                records = run_pipeline("feeds")
+
+                output_files = generate_blocklists(
+                    records,
+                    "output/blocklists"
+                )
+
+                print("\nBlocklists generated successfully!")
+
+                for indicator_type, details in output_files.items():
+                    print(f"\n{indicator_type.upper()} blocklist:")
+                    print(f"File: {details['path']}")
+                    print(f"Indicators: {details['count']}")
+
+            except (FileNotFoundError, NotADirectoryError, ValueError, OSError) as error:
+                print(f"\nBlocklist generation failed: {error}")
+
+        elif choice == "6":
             print("Exiting Threat Intelligence Aggregator. Goodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1, 2, 3, 4, or 5.")
+             print("\nInvalid choice. Please enter a number from 1 to 6.")
 
 
 if __name__ == "__main__":
