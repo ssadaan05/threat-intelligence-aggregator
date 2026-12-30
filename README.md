@@ -118,7 +118,7 @@ threat-intelligence-aggregator/
 │       └── Generated locally (Git ignored)
 │
 ├── screenshots/
-│   └── Project screenshots 01–27 (uploaded to GitHub)
+│   └── Project screenshots 01–29 (uploaded to GitHub)
 │
 ├── tests/
 │   ├── __init__.py
@@ -329,7 +329,6 @@ python -m pytest -v
 - Multiple feed appearances do not independently prove maliciousness.
 - The live URLhaus feed is kept separate from the synthetic sample pipeline.
 - Collected threat URLs are untrusted indicators. Do not visit or execute them.
-- Any future blocklist outputs must be reviewed by an analyst before deployment.
 - Generated blocklists currently use synthetic sample indicators and are intended for demonstration and testing only.
 - IP addresses are validated before being included in blocklists.
 - Generated blocklists must be reviewed by a security analyst before any deployment.
