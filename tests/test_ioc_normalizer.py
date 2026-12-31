@@ -167,3 +167,23 @@ def test_deduplicate_records_confidence_is_order_independent():
 
     assert forward[0]["confidence"] == 90
     assert reverse[0]["confidence"] == 90
+
+
+def test_normalize_records_rejects_invalid_input():
+    with pytest.raises(ValueError, match="records must be a list"):
+        normalize_records("invalid")
+
+
+def test_deduplicate_records_rejects_invalid_input():
+    with pytest.raises(ValueError, match="records must be a list"):
+        deduplicate_records("invalid")
+
+
+def test_deduplicate_records_rejects_invalid_record_type():
+    records = [
+        {"indicator": "portal.example.test", "type": "domain"},
+        "invalid record",
+    ]
+
+    with pytest.raises(ValueError, match="Each record must be a dictionary"):
+        deduplicate_records(records)

@@ -47,3 +47,13 @@ def test_parse_iocs():
     assert results[0]["type"] == "ip"
     assert results[1]["type"] == "domain"
     assert results[2]["type"] == "unknown"
+
+
+def test_parse_iocs_rejects_invalid_input():
+    with pytest.raises(ValueError, match="values must be a list"):
+        parse_iocs("192.0.2.10")
+
+
+def test_parse_iocs_rejects_non_list_input():
+    with pytest.raises(ValueError, match="values must be a list"):
+        parse_iocs(None)

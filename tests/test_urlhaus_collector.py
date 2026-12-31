@@ -1,5 +1,7 @@
-import pytest
 from unittest.mock import patch, Mock
+
+import pytest
+import requests
 
 from modules.urlhaus_collector import fetch_urlhaus_feed
 
@@ -78,8 +80,16 @@ def test_fetch_urlhaus_feed_http_error(
     monkeypatch.setenv("URLHAUS_AUTH_KEY", "test-key")
 
     response = mock_response()
-    response.raise_for_status.side_effect = Exception("HTTP error")
+    response.raise_for_status.side_effect = (
+        requests.exceptions.HTTPError("HTTP error")
+    )
     mock_get.return_value = response
 
-    with pytest.raises(Exception, match="HTTP error"):
+    with pytest.raises(requests.exceptions.HTTPError, match="HTTP error"):
         fetch_urlhaus_feed()
+
+
+@pytest.mark.parametrize("invalid_limit", [0, -1, 1.5, "100", True])
+def test_fetch_urlhaus_feed_invalid_limit(invalid_limit):
+    with pytest.raises(ValueError, match="max_records"):
+        fetch_urlhaus_feed(max_records=invalid_limit)

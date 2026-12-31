@@ -83,3 +83,16 @@ def test_unsupported_feed_format(tmp_path):
 
     with pytest.raises(ValueError, match="Unsupported feed format"):
         load_feed(str(unsupported_file))
+
+
+def test_load_feeds_rejects_none_input():
+    with pytest.raises(TypeError):
+        load_feeds(None)
+
+
+def test_load_feeds_rejects_file_instead_of_directory(tmp_path):
+    file_path = tmp_path / "not_a_directory.txt"
+    file_path.write_text("192.0.2.10")
+
+    with pytest.raises(NotADirectoryError):
+        load_feeds(file_path)

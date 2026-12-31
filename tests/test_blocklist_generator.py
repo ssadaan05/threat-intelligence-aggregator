@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from modules.blocklist_generator import generate_blocklists
 
 
@@ -89,3 +91,31 @@ def test_empty_records(tmp_path):
     assert (tmp_path / "ip_blocklist.txt").exists()
     assert (tmp_path / "domain_blocklist.txt").exists()
     assert (tmp_path / "url_blocklist.txt").exists()
+
+
+def test_reject_invalid_records_input(tmp_path):
+    with pytest.raises(ValueError, match="records must be a list"):
+        generate_blocklists("invalid", tmp_path)
+
+
+def test_reject_invalid_record_type(tmp_path):
+    records = [
+        {"indicator": "192.0.2.10", "type": "ip"},
+        "invalid record",
+    ]
+
+    with pytest.raises(ValueError, match="Each record must be a dictionary"):
+        generate_blocklists(records, tmp_path)
+
+
+def test_ignore_non_string_indicators(tmp_path):
+    records = [
+        {"indicator": 12345, "type": "ip"},
+        {"indicator": None, "type": "domain"},
+        {"indicator": "example.com", "type": "domain"},
+    ]
+
+    result = generate_blocklists(records, tmp_path)
+
+    assert result["ip"]["count"] == 0
+    assert result["domain"]["count"] == 1

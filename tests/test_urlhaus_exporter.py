@@ -1,6 +1,8 @@
 import csv
 import json
 
+import pytest
+
 from modules.urlhaus_exporter import (
     export_urlhaus_csv,
     export_urlhaus_json,
@@ -78,3 +80,17 @@ def test_export_empty_urlhaus_records(tmp_path):
         records = json.load(file)
 
     assert records == []
+
+
+def test_export_urlhaus_json_rejects_invalid_records(tmp_path):
+    output_file = tmp_path / "invalid.json"
+
+    with pytest.raises(ValueError, match="records must be a list"):
+        export_urlhaus_json("invalid", output_file)
+
+
+def test_export_urlhaus_csv_rejects_invalid_record_type(tmp_path):
+    output_file = tmp_path / "invalid.csv"
+
+    with pytest.raises(ValueError, match="Each record must be a dictionary"):
+        export_urlhaus_csv(["invalid"], output_file)

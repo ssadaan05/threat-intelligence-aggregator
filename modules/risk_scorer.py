@@ -65,6 +65,12 @@ def calculate_risk_score(record):
 def score_records(records):
     """Calculate risk scores for a collection of IOC records."""
 
+    if not isinstance(records, list):
+        raise ValueError("records must be a list.")
+
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Each record must be a dictionary.")
+
     scored_records = []
 
     for record in records:

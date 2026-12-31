@@ -16,12 +16,14 @@ def generate_urlhaus_metadata(records, output_path):
 
     online_count = sum(
         1 for record in records
-        if record.get("url_status", "").lower() == "online"
+        if isinstance(record.get("url_status"), str)
+        and record["url_status"].lower() == "online"
     )
 
     offline_count = sum(
         1 for record in records
-        if record.get("url_status", "").lower() == "offline"
+        if isinstance(record.get("url_status"), str)
+        and record["url_status"].lower() == "offline"
     )
 
     metadata = {

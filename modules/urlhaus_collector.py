@@ -13,6 +13,13 @@ URLHAUS_EXPORT_URL = (
 def fetch_urlhaus_feed(max_records=1000):
     """Stream and parse the recent URLhaus CSV feed."""
 
+    if (
+        isinstance(max_records, bool)
+        or not isinstance(max_records, int)
+        or max_records <= 0
+    ):
+        raise ValueError("max_records must be a positive integer.")
+
     load_dotenv()
 
     auth_key = os.getenv("URLHAUS_AUTH_KEY")

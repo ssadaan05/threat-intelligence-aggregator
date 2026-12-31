@@ -109,3 +109,20 @@ def test_score_records():
     assert len(results) == 1
     assert results[0]["risk_score"] == 22
     assert results[0]["risk_level"] == "Low"
+
+
+def test_score_records_rejects_invalid_input():
+    with pytest.raises(ValueError, match="records must be a list"):
+        score_records("invalid")
+
+
+def test_score_records_rejects_non_dictionary_record():
+    records = ["invalid record"]
+
+    with pytest.raises(ValueError, match="Each record must be a dictionary"):
+        score_records(records)
+
+
+def test_score_records_rejects_none_input():
+    with pytest.raises(ValueError, match="records must be a list"):
+        score_records(None)

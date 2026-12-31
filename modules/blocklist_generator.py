@@ -5,6 +5,14 @@ from pathlib import Path
 def generate_blocklists(records, output_directory):
     """Generate separate IP, domain, and URL blocklist files."""
 
+
+    if not isinstance(records, list):
+        raise ValueError("records must be a list.")
+
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Each record must be a dictionary.")
+
+
     output_directory = Path(output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
 
@@ -15,8 +23,17 @@ def generate_blocklists(records, output_directory):
     }
 
     for record in records:
-        indicator = (record.get("indicator") or "").strip()
-        indicator_type = (record.get("type") or "").lower()
+        raw_indicator = record.get("indicator")
+        raw_type = record.get("type")
+
+        if not isinstance(raw_indicator, str):
+            continue
+
+        if not isinstance(raw_type, str):
+            continue
+
+        indicator = raw_indicator.strip()
+        indicator_type = raw_type.lower()
 
         if not indicator:
             continue

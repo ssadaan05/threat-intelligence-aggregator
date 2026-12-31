@@ -3,6 +3,16 @@ from urllib.parse import urlsplit, urlunsplit
 from modules.ioc_parser import detect_ioc_type
 
 
+def _validate_records(records):
+    """Validate a collection of IOC records."""
+
+    if not isinstance(records, list):
+        raise ValueError("records must be a list.")
+
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Each record must be a dictionary.")
+
+
 def normalize_indicator(value):
     """Normalize an IOC value without changing its meaning."""
 
@@ -62,6 +72,8 @@ def normalize_record(record):
 def normalize_records(records):
     """Normalize a collection of IOC records."""
 
+    _validate_records(records)
+
     normalized_records = []
 
     for record in records:
@@ -80,6 +92,8 @@ def deduplicate_records(records):
     Uses the highest valid reported confidence as a
     project-defined aggregation heuristic.
     """
+
+    _validate_records(records)
 
     unique_records = {}
 

@@ -39,3 +39,8 @@ output/urlhaus/*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Backup and temporary files
+*.bak
+*.tmp
+*~

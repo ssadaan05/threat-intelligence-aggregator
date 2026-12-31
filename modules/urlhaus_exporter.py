@@ -3,9 +3,20 @@ import json
 from pathlib import Path
 
 
+def _validate_records(records):
+    """Validate URLhaus export input."""
+
+    if not isinstance(records, list):
+        raise ValueError("records must be a list.")
+
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Each record must be a dictionary.")
+
+
 def export_urlhaus_json(records, output_path):
     """Export URLhaus IOC records to JSON."""
 
+    _validate_records(records)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -18,6 +29,7 @@ def export_urlhaus_json(records, output_path):
 def export_urlhaus_csv(records, output_path):
     """Export URLhaus IOC records to CSV."""
 
+    _validate_records(records)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 

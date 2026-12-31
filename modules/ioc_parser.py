@@ -119,4 +119,7 @@ def parse_ioc(value):
 def parse_iocs(values):
     """Parse a collection of indicators."""
 
+    if not isinstance(values, list):
+        raise ValueError("values must be a list.")
+
     return [parse_ioc(value) for value in values]

@@ -72,3 +72,22 @@ def test_generate_metadata_with_empty_records(tmp_path):
         saved_metadata = json.load(file)
 
     assert saved_metadata == metadata
+
+
+def test_metadata_handles_missing_and_invalid_status(tmp_path):
+    records = [
+        {"indicator": "http://example.com/a", "url_status": None},
+        {"indicator": "http://example.org/b", "url_status": 123},
+        {"indicator": "http://example.net/c"},
+        {"indicator": "http://example.edu/d", "url_status": "online"},
+    ]
+
+    metadata = generate_urlhaus_metadata(
+        records,
+        tmp_path / "metadata.json",
+    )
+
+    assert metadata["total_records"] == 4
+    assert metadata["url_status"]["online"] == 1
+    assert metadata["url_status"]["offline"] == 0
+    assert metadata["url_status"]["other"] == 3
