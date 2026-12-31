@@ -195,6 +195,8 @@ The following screenshots demonstrate the development, execution, testing, and r
 - [Full Regression Test - 68 Passed](screenshots/27_Full_Regression_Test_68_Passed.png)
 - [IOC Blocklist Generation](screenshots/28_IOC_Blocklist_Generation.png)
 - [Generated Blocklist Files](screenshots/29_Generated_Blocklist_Files.png)
+- [Full Regression Test - 89 Passed (A)](screenshots/30A. Full Regression Test 89 Passed.png)
+- [Full Regression Test - 89 Passed (B)](screenshots/30B. Full Regression Test 89 Passed.png)
 
 ## How to Run
 
@@ -299,9 +301,9 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-- **Total automated tests:** 68
-- **Latest regression test result:** 68 passed, 0 failed.
-- **Blocklist generator tests:** 6 passed.
+- **Total automated tests:** 89
+- **Latest regression test result:** 89 passed, 0 failed.
+- **Blocklist generator tests:** 9 passed.
 
 ## Current Project Status
 
@@ -318,7 +320,7 @@ python -m pytest -v
 | Live URLhaus feed integration | Completed |
 | URLhaus collection metadata | Completed |
 | IOC blocklist generation | Completed |
-| Automated testing | 68 tests passed |
+| Automated testing | 89 tests passed |
 
 ## Important Notes
 
