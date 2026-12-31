@@ -118,7 +118,7 @@ threat-intelligence-aggregator/
 │       └── Generated locally (Git ignored)
 │
 ├── screenshots/
-│   └── Project screenshots 01–29 (uploaded to GitHub)
+│   └── Project screenshots 01–24 (32 image files; uploaded to GitHub)
 │
 ├── tests/
 │   ├── __init__.py
@@ -148,55 +148,59 @@ The following screenshots demonstrate the development, execution, testing, and r
 
 ### 1. Project Setup
 
-- [Project Structure](screenshots/01_Project_Structure.png)
-- [Environment Setup](screenshots/02_Environment_Setup.png)
+- [Project Structure](<screenshots/01. Project Structure.png>)
+- [Environment Setup](<screenshots/02. Environment Setup.png>)
 
 ### 2. Threat Intelligence Feeds
 
-- [CSV Sample Feed](screenshots/03_CSV_Sample_Feed.png)
-- [TXT Sample Feed](screenshots/04_TXT_Sample_Feed.png)
-- [JSON Sample Feed](screenshots/05_JSON_Sample_Feed.png)
-- [Combined Feed Collection](screenshots/06_Combined_Feed_Collection.png)
-- [Feed Format Validation](screenshots/07_Feed_Format_Validation.png)
+- [CSV Sample Feed](<screenshots/03. CSV Sample Feed.png>)
+- [TXT Sample Feed](<screenshots/04. TXT Sample Feed.png>)
+- [JSON Sample Feed](<screenshots/05. JSON Sample Feed.png>)
+- [Combined Feed Collection](<screenshots/06. Combined Feed Collection.png>)
+- [Feed Format Validation](<screenshots/07. Feed Format Validation.png>)
 
 ### 3. IOC Processing
 
-- [IOC Parser Integration](screenshots/08_IOC_Parser_Integration.png)
-- [Invalid IOC Validation](screenshots/09_Invalid_IOC_Validation.png)
-- [IOC Normalization](screenshots/10_IOC_Normalization.png)
-- [IOC Deduplication and Correlation](screenshots/11_IOC_Deduplication_Correlation.png)
+- [IOC Parser Integration](<screenshots/08. IOC Parser Integration.png>)
+- [Invalid IOC Validation](<screenshots/09. Invalid IOC Validation.png>)
+- [IOC Normalization](<screenshots/10. IOC Normalization.png>)
+- [IOC Deduplication and Correlation](<screenshots/11. IOC Deduplication Correlation.png>)
 
 ### 4. Risk Analysis
 
-- [Risk Scoring Tests](screenshots/12_Risk_Scoring_Tests.png)
-- [Confidence Aggregation Tests](screenshots/13_Confidence_Aggregation_Tests.png)
-- [Integrated Threat Intelligence Pipeline](screenshots/14_Integrated_Threat_Intelligence_Pipeline.png)
+- [Risk Scoring Tests](<screenshots/12. Risk Scoring Tests.png>)
+- [Confidence Aggregation Tests](<screenshots/13. Confidence_Aggregation Tests.png>)
+- [Integrated Threat Intelligence Pipeline (Part 1)](<screenshots/14A. Integrated Threat Intelligence Pipeline.png>)
+- [Integrated Threat Intelligence Pipeline (Part 2)](<screenshots/14B. Integrated Threat Intelligence Pipeline.png>)
+- [Integrated Threat Intelligence Pipeline (Part 3)](<screenshots/14C. Integrated Threat Intelligence Pipeline.png>)
 
 ### 5. Application and Reporting
 
-- [Main Application Menu](screenshots/15_Main_Application_Menu.png)
-- [PDF Report Generation](screenshots/16_PDF_Report_Generation.png)
-- [PDF Report Unit Tests](screenshots/17_PDF_Report_Unit_Tests.png)
-- [Full Regression Test – 52 Passed](screenshots/18_Full_Regression_Test_52_Passed.png)
-- [IOC Export Menu](screenshots/19_IOC_Export_Menu.png)
-- [Normalized IOC Export Files](screenshots/20_Normalized_IOC_Export_Files.png)
+- [PDF Report Generation (Part 1)](<screenshots/15A. PDF Report Generation.png>)
+- [PDF Report Generation (Part 2)](<screenshots/15B. PDF Report Generation.png>)
+- [PDF Report Generation (Part 3)](<screenshots/15C. PDF Report Generation.png>)
+- [IOC Export Menu (Part 1)](<screenshots/16A. IOC Export Menu.png>)
+- [IOC Export Menu (Part 2)](<screenshots/16B. IOC Export Menu.png>)
+- [Normalized IOC Export Files](<screenshots/17. Normalized IOC Export Files.png>)
 
 ### 6. Live URLhaus Integration
 
-- [URLhaus Live Feed Collection](screenshots/21_URLhaus_Live_Feed_Collection.png)
-- [URLhaus Collection Metadata](screenshots/22_URLhaus_Collection_Metadata.png)
-- [URLhaus Export Files](screenshots/23_URLhaus_Export_Files.png)
-- [URLhaus Automated Tests](screenshots/24_URLhaus_Automated_Tests.png)
-- [Full Regression Test – 62 Passed](screenshots/25_Full_Regression_Test_62_Passed.png)
-- [Updated Application Menu](screenshots/26_Updated_Application_Menu.png)
+- [URLhaus Live Feed Collection (Part 1)](<screenshots/18A. URLhaus Live Feed Collection.png>)
+- [URLhaus Live Feed Collection (Part 2)](<screenshots/18B. URLhaus Live Feed Collection.png>)
+- [URLhaus Collection Metadata](<screenshots/19. URLhaus Collection Metadata.png>)
+- [URLhaus Export Files](<screenshots/20. URLhaus Export Files.png>)
+- [Updated Application Menu](<screenshots/21. Updated Application Menu.png>)
 
 ### 7. Blocklist Generation
 
-- [Full Regression Test - 68 Passed](screenshots/27_Full_Regression_Test_68_Passed.png)
-- [IOC Blocklist Generation](screenshots/28_IOC_Blocklist_Generation.png)
-- [Generated Blocklist Files](screenshots/29_Generated_Blocklist_Files.png)
-- [Full Regression Test - 89 Passed (A)](screenshots/30A. Full Regression Test 89 Passed.png)
-- [Full Regression Test - 89 Passed (B)](screenshots/30B. Full Regression Test 89 Passed.png)
+- [IOC Blocklist Generation (Part 1)](<screenshots/22A. IOC Blocklist Generation.png>)
+- [IOC Blocklist Generation (Part 2)](<screenshots/22B. IOC Blocklist Generation.png>)
+- [Generated Blocklist Files](<screenshots/23. Generated Blocklist Files.png>)
+
+### 8. Final Regression Testing
+
+- [Full Regression Test – 89 Passed (Part 1)](<screenshots/24A. Full Regression Test 89 Passed.png>)
+- [Full Regression Test – 89 Passed (Part 2)](<screenshots/24B. Full Regression Test 89 Passed.png>)
 
 ## How to Run
 
@@ -330,7 +334,6 @@ python -m pytest -v
 - Risk scoring is a project-defined prioritization model, not an industry-standard measurement.
 - Multiple feed appearances do not independently prove maliciousness.
 - The live URLhaus feed is kept separate from the synthetic sample pipeline.
-- Collected threat URLs are untrusted indicators. Do not visit or execute them.
 - Generated blocklists currently use synthetic sample indicators and are intended for demonstration and testing only.
 - IP addresses are validated before being included in blocklists.
 - Generated blocklists must be reviewed by a security analyst before any deployment.
